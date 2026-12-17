@@ -11,4 +11,4 @@ services:
       - NGINX_PROXY=${NGINX_PROXY}
 networks:
   preflight_pf-net: # Check by using `docker network ls` command
-    external: true
+    # external: true
