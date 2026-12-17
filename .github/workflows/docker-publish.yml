@@ -3,7 +3,6 @@ name: Build and Push Frontend to Docker Hub
 on:
   push:
     branches: ["main"]
-    tags: ["v*"]
 
 jobs:
   build-and-push:
@@ -27,18 +26,18 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ secrets.DOCKERHUB_USERNAME }}/fs69-frontend
-          tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            # type=sha,prefix=
+          # tags: |
+          #   type=raw,value=latest,v1.1.0
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
+          # tags: ${{ steps.meta.outputs.tags }}
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/fs69-frontend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/fs69-frontend:v1.0.2
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
