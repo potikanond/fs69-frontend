@@ -13,8 +13,8 @@ jobs:
         uses: actions/checkout@v4
 
       # 1. Set up QEMU to emulate non-native architectures (e.g., ARM64 on an x86 runner)
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+      # - name: Set up QEMU
+      #   uses: docker/setup-qemu-action@v3
 
       # 2. Set up Docker Buildx, which handles multi-platform builds and manifest lists
       - name: Set up Docker Buildx
@@ -35,7 +35,6 @@ jobs:
           images: ${{ secrets.DOCKERHUB_USERNAME }}/fs69-frontend
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
-            type=sha,prefix=,format=short
             type=semver,pattern={{version}}
 
       # 5. Build and push for multiple platforms
@@ -43,7 +42,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
+          # platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
