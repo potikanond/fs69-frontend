@@ -45,6 +45,9 @@ jobs:
           # platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
+          # tags: |
+          #   ${{ secrets.DOCKERHUB_USERNAME }}/fs69-frontend:latest
+          #   ${{ secrets.DOCKERHUB_USERNAME }}/fs69-frontend:v1.0.0
           labels: ${{ steps.meta.outputs.labels }}
           # Optional: Speed up subsequent builds with GitHub Actions cache
           cache-from: type=gha
