@@ -42,7 +42,7 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/lab-frontend:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/lab-frontend:v1.0.0
+            ${{ secrets.DOCKERHUB_USERNAME }}/lab-frontend:v1.0.3
           
           labels: ${{ steps.meta.outputs.labels }}
           # Optional: Speed up subsequent builds with GitHub Actions cache
